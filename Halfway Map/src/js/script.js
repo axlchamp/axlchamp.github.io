@@ -49,8 +49,8 @@ let data = {
 };
 
 let map, service, defaultSetting;
-let apikey = "abc";
-// let apikey = data.config.apikey;
+// let apikey = "abc";
+let apikey = data.config.apikey;
 $(document).ready(function () {
 	var lmOptions = `<option value="Restaurant">Restaurant</option>
 		<option value="Cafe">Cafe</option>
@@ -160,7 +160,7 @@ function getCurrent(geocoder, map, address, directionsService, directionsDisplay
 			},
 			function (results, status) {
 				var formatted = results[0].formatted_address;
-			}
+			},
 		); //geocoder
 	});
 }
@@ -395,7 +395,7 @@ function getSpcLoc(geocoder, map, address, directionsService, directionsDisplay,
 				map.fitBounds(bounds);
 				// infowindow.close();
 				// infowindow.open(map,marker);
-			}
+			},
 		);
 	});
 
@@ -668,7 +668,7 @@ function setWaypoint(geocoder, passLatLng, directionsService, directionsDisplay,
 				$(element)
 					.find(".centerDestination")
 					.html("Taking this route the midpoint is <b>" + results[0].formatted_address + "</b>");
-			}
+			},
 		);
 	}); //directionsService
 	$(element)
@@ -1052,7 +1052,7 @@ function setLoc(upID, dataLat, dataLng, results) {
 			infowindow.close();
 
 			window.INSITE.device != "mobile" ? infowindow.open(map) : infowindow.close();
-		}
+		},
 	);
 	map.panTo(new google.maps.LatLng(parseFloat(dataLat), parseFloat(dataLng)));
 	map.setZoom(18);
@@ -1064,7 +1064,7 @@ function getPhoto(place) {
 		? "https://upload.wikimedia.org/wikipedia/commons/a/ac/No_image_available.svg"
 		: place.photos[0].getUrl({
 				maxWidth: 1920,
-		  });
+			});
 	return retPhoto;
 }
 
